@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Research agent</title>
+<style>body{font:16px system-ui;max-width:760px;margin:2rem auto;padding:0 1rem}textarea{width:100%}
+pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;overflow-wrap:anywhere}</style>
+<h1>Research agent</h1>
+<textarea id="q" rows="3" placeholder="Your research question"></textarea>
+<p><button id="plan">1. Make plan</button> <button id="go" disabled>2. Run research</button></p>
+<pre id="out">Ready.</pre>
+<script>
+// textContent only: web content is never inserted as HTML.
+let id; const $ = x => document.getElementById(x), show = t => $("out").textContent = t;
+async function api(path, body, method) {
+  const r = await fetch(path, {method: method || (body ? "POST" : "GET"), headers: {"Content-Type": "application/json"},
+                               body: body && JSON.stringify(body)});
+  const data = await r.json(); if (!r.ok) throw new Error(JSON.stringify(data.detail)); return data;
+}
+$("plan").onclick = async () => { try { show("Planning..."); $("go").disabled = true;
+  const d = await api("/runs", {question: $("q").value}); id = d.id; $("go").disabled = false;
+  show((d.demo ? "DEMO MODE (invented data)\n\n" : "") + d.plan.subquestions.map(s => "- " + s.question + "\n    " + s.queries.join("\n    ")).join("\n"));
+} catch (e) { show(e.message); } };
+$("go").onclick = async () => { try { $("go").disabled = true; await api(`/runs/${id}/execute`, null, "POST");
+  for (;;) { const r = await api(`/runs/${id}`);
+    const trace = r.events.map(e => e.step + ": " + e.detail).join("\n");
+    if (r.status === "completed") return show(r.report.markdown + "\n\n--- trace ---\n" + trace);
+    if (r.status === "failed") return show("Failed: " + r.error + "\n\n" + trace);
+    show(trace); await new Promise(f => setTimeout(f, 1500)); }
+} catch (e) { show(e.message); } };
+</script>

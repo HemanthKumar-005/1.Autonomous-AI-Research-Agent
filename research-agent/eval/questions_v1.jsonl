@@ -1,0 +1,10 @@
+{"id":"q01","question":"What are the main approaches to reducing hallucinations in retrieval-augmented generation?"}
+{"id":"q02","question":"How does SQLite's write-ahead logging mode change concurrency behaviour?"}
+{"id":"q03","question":"What is prompt injection and which defences are currently recommended?"}
+{"id":"q04","question":"What changed in Python 3.13 regarding the global interpreter lock?"}
+{"id":"q05","question":"What evidence exists on the effect of remote work on software developer productivity?"}
+{"id":"q06","question":"How do HTTP 429 responses and exponential backoff with jitter work together?"}
+{"id":"q07","question":"Is intermittent fasting better than calorie restriction for long-term health outcomes?"}
+{"id":"q08","question":"How do sodium-ion and lithium iron phosphate batteries compare for grid storage?"}
+{"id":"q09","question":"What are the trade-offs between LangGraph and a hand-written state machine for agents?"}
+{"id":"q10","question":"What happened at the fictional Zorvax Protocol summit of 1887?"}
